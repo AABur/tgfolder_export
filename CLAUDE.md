@@ -99,17 +99,13 @@ The script processes Telegram dialog filters (folders), extracts included peers 
 
 **CRITICAL: Follow this exact sequence when adding new functionality:**
 
-1. **Write new code** (functions, features, etc.)
-2. **Run existing tests + linting + mypy** with new code:
-   ```bash
-   make check  # Must pass with existing tests unchanged
-   ```
-3. **Only if step 2 passes** → Write new tests for the new functionality
+1. **Write failing tests** for the new behavior and commit them: `test: add failing tests for X`
+2. **Write the code** until the tests pass, without editing the tests
+3. **Run all checks**: `make check` must pass
 4. **Ensure test coverage stays at 85% minimum**
-5. **Run full test suite again** to verify everything works
-6. **Commit changes**
+5. **Commit the code** separately from the tests
 
-**NEVER change existing tests and code simultaneously!** If existing tests fail with new code, fix the code first, not the tests.
+**NEVER change existing tests and code in the same commit!** If existing tests fail with new code, fix the code first, not the tests.
 
 ## Testing
 
@@ -119,5 +115,5 @@ The script processes Telegram dialog filters (folders), extracts included peers 
 - Keep tests compact but readable
 - Never disable tests without a good reason. If you have a good reason, ask for approval first and if accepted, disable them with a comment explaining the reason
 - Never update code with special conditions to just pass tests
-- **Never change tests and code simultaneously! When fixing errors in tests, fix ONLY tests!**
+- **Never change tests and code in the same commit! When fixing errors in tests, fix ONLY tests!**
 - Use `mocker` fixture from pytest-mock instead of unittest.mock for better pytest integration
